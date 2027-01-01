@@ -1,0 +1,38 @@
+# Render Blueprint（把仓库连到 Render 后会自动识别这个文件）
+# 用法见 deploy/README-部署到免费云.md
+services:
+  - type: web
+    name: anxin-daka
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: 安心打卡
+      - key: PUNCH_MODE
+        value: real
+      - key: DEFAULT_PUNCH_TIME
+        value: "21:00"
+      - key: DATA_DIR
+        value: /data
+      # Render 会自动生成一个随机值；它用来加密学工密码，生成后别改，改了已存密码要重填
+      - key: SECRET_KEY
+        generateValue: true
+      # 给外部定时器 / 保活服务用，配合 /api/cron/tick?key=xxx
+      - key: CRON_KEY
+        generateValue: true
+      # 小范围同学使用：把允许登录的邮箱填在这里（逗号分隔）；留空 = 谁都能注册
+      - key: ALLOWED_EMAILS
+        sync: false
+      # 发信邮箱（不填则验证码直接显示在登录页上）
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false

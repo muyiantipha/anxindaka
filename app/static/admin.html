@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安心打卡 · 站长后台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span><span id="appName">安心打卡</span><span class="brand-sub">站长后台</span>
+    </div>
+    <div class="userbox">
+      <a class="btn ghost small" href="/dashboard">回控制台</a>
+      <span id="meEmail"></span>
+      <button id="logoutBtn" class="btn ghost small" type="button">退出</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="smtpWarn" class="banner" hidden>
+      发信邮箱（SMTP）还没配置：登录验证码会直接显示在登录页上，别人知道你的邮箱就能冒用登录。建议尽快在环境变量里配好 SMTP_HOST / SMTP_USER / SMTP_PASSWORD。
+    </div>
+    <div id="mockWarn" class="banner" hidden>
+      当前是演示模式（PUNCH_MODE=mock）：打卡不会真的提交到智慧学工，只写一条模拟成功记录。
+    </div>
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>全站概况</h2>
+          <p class="sub" id="daySub">—</p>
+        </div>
+        <button id="refreshBtn" class="btn primary" type="button">刷新</button>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stUsers">—</div>
+          <div class="stat-label">注册用户</div>
+          <div class="stat-sub" id="stUsersSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stEnabled">—</div>
+          <div class="stat-label">已启用打卡账号</div>
+          <div class="stat-sub" id="stAccountsSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num ok" id="stDone">—</div>
+          <div class="stat-label">今日已打卡</div>
+          <div class="stat-sub" id="stDoneSub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stFailed">—</div>
+          <div class="stat-label">今日失败</div>
+          <div class="stat-sub" id="stPendingSub"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>注册用户</h2>
+          <p class="sub" id="usersSub">—</p>
+        </div>
+      </div>
+      <div id="users" class="admin-users"></div>
+      <div id="emptyUsers" class="empty" hidden>还没有注册用户</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>全部打卡记录</h2>
+          <p class="sub">全站最近 100 条</p>
+        </div>
+      </div>
+      <div id="logsWrap" class="tablewrap" hidden>
+        <table>
+          <thead>
+            <tr><th>时间</th><th>用户</th><th>账号</th><th>方式</th><th>结果</th><th>说明</th></tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyLogs" class="empty" hidden>还没有打卡记录</div>
+    </section>
+  </main>
+
+  <div id="toastBox" class="toast-box"></div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+name: 每日打卡唤醒
+
+# Railway 免费版长时间没人访问会休眠，睡着的进程里定时器不会跑。
+# 这里用 GitHub Actions 的免费定时任务，每天北京时间 21:00 左右敲一下 /api/cron/tick：
+#   1) 把服务唤醒；2) 顺手让服务检查一遍有没有到点的打卡任务。
+# 21:00 是页面里的默认打卡时间；如果改了打卡时间，可以改下面的 cron（注意 GitHub 用的是 UTC，北京时间 = UTC+8）。
+
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 北京时间 21:00
+    - cron: "10 13 * * *"  # 北京时间 21:10，补一次，防第一次冷启动慢/延迟
+  workflow_dispatch: {}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 调 /api/cron/tick 唤醒并检查打卡
+        env:
+          CRON_KEY: ${{ vars.CRON_KEY }}
+        run: |
+          if [ -z "$CRON_KEY" ]; then
+            echo "没有配置 CRON_KEY 仓库变量，跳过"; exit 1
+          fi
+          curl -fsS --max-time 120 --retry 2 --retry-delay 10 \
+            "https://anxin-daka-production.up.railway.app/api/cron/tick?key=${CRON_KEY}"
+          echo

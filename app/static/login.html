@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安心打卡 · 登录</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <div class="login-wrap">
+    <div class="login-head">
+      <div class="logo">安</div>
+      <h1>安心打卡</h1>
+      <p>智慧学工 · 每晚平安打卡，自动帮你搞定</p>
+    </div>
+
+    <div class="card login-card">
+      <div class="field">
+        <label for="email">邮箱</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="code">验证码</label>
+        <div class="code-row">
+          <input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位数字">
+          <button id="sendBtn" class="btn" type="button">获取验证码</button>
+        </div>
+      </div>
+      <div id="regBox" hidden>
+        <div class="field">
+          <label for="xh">学号</label>
+          <input id="xh" type="text" inputmode="numeric" autocomplete="username" placeholder="智慧学工学号">
+        </div>
+        <div class="field">
+          <label for="pwd">统一身份认证密码</label>
+          <input id="pwd" type="password" autocomplete="current-password" placeholder="验证通过才算注册成功">
+        </div>
+      </div>
+      <p id="regHint" class="msg"></p>
+      <button id="loginBtn" class="btn primary wide" type="button">登录 / 注册</button>
+      <p id="msg" class="msg"></p>
+    </div>
+
+    <p class="footnote">小范围自用 · 学号密码只加密保存在本站 · 注册需验证学号和密码</p>
+  </div>
+  <script src="/static/login.js"></script>
+</body>
+</html>

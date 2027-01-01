@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安心打卡 · 控制台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span id="appName">安心打卡</span></div>
+    <div class="userbox">
+      <a id="adminLink" class="btn ghost small" href="/admin" hidden>用户管理</a>
+      <span id="meEmail"></span>
+      <button id="logoutBtn" class="btn ghost small" type="button">退出</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="mockBanner" class="banner" hidden>
+      演示模式：目前还没有用真实账号验证过智慧学工登录，点击「立即打卡」只会模拟一次成功并写一条记录。
+    </div>
+
+    <div class="pref-bar">
+      <label class="switch">
+        <input id="notifyChk" type="checkbox"> 自动打卡结果发邮件通知（成功 / 当天最终失败时）
+      </label>
+      <span id="notifyHint" class="hint" hidden></span>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>我的托管账号</h2>
+          <p class="sub">到点自动登录智慧学工，帮你打「平安打卡」</p>
+        </div>
+        <button id="addBtn" class="btn primary" type="button">＋ 添加账号</button>
+      </div>
+      <div id="accounts" class="account-grid"></div>
+      <div id="emptyAccounts" class="empty" hidden>还没有托管账号，点右上角「添加账号」开始。</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>打卡记录</h2>
+          <p class="sub">最近 50 条</p>
+        </div>
+      </div>
+      <div id="logsWrap" class="tablewrap" hidden>
+        <table>
+          <thead>
+            <tr><th>时间</th><th>账号</th><th>方式</th><th>结果</th><th>说明</th></tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyLogs" class="empty" hidden>还没有打卡记录</div>
+    </section>
+  </main>
+
+  <!-- 添加 / 编辑账号弹窗 -->
+  <div id="modalMask" class="modal-mask" hidden>
+    <form id="accountForm" class="modal" autocomplete="off">
+      <h3 id="modalTitle">添加账号</h3>
+
+      <div class="field">
+        <label for="f_label">备注名（可不填）</label>
+        <input id="f_label" type="text" maxlength="40" placeholder="比如：张三">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f_xh">学号（智慧学工登录账号）</label>
+          <input id="f_xh" type="text" required placeholder="2023xxxx">
+        </div>
+        <div class="field">
+          <label for="f_password">统一身份认证密码</label>
+          <input id="f_password" type="password" placeholder="编辑时留空表示不改">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f_dk_type">打卡类型</label>
+          <select id="f_dk_type">
+            <option value="PA" selected>校内住宿打卡（平安打卡）</option>
+            <option value="LX">寒暑假留校打卡</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_punch_time">每天打卡时间段</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="f_punch_time" type="time" value="21:00" style="flex:1;">
+            <span>—</span>
+            <input id="f_punch_time_end" type="time" style="flex:1;">
+          </div>
+          <div class="hint">每天在这个时间段里随机挑个时刻打卡；结束时间留空 = 按开始时间准点打</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f_dorm">打卡宿舍楼（中南大学麓南校区）</label>
+        <select id="f_dorm" required>
+          <option value="">加载宿舍楼列表…</option>
+        </select>
+        <div class="hint">选你住的宿舍楼就行，不用手填经纬度；打卡时会在楼附近 100 米内随机取点。</div>
+      </div>
+      <input id="f_lat" type="hidden">
+      <input id="f_lng" type="hidden">
+
+      <div class="field">
+        <label for="f_address">地址文字（选了宿舍楼会自动填，可不改）</label>
+        <input id="f_address" type="text" maxlength="120" placeholder="比如：中南大学麓南校区升华42栋">
+      </div>
+
+      <label class="switch">
+        <input id="f_enabled" type="checkbox" checked> 启用自动打卡
+      </label>
+
+      <div class="modal-actions">
+        <button id="cancelBtn" class="btn ghost" type="button">取消</button>
+        <button id="saveBtn" class="btn primary" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

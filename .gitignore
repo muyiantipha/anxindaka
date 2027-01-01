@@ -1,0 +1,12 @@
+.venv/
+data/
+dist/
+__pycache__/
+*.pyc
+.env
+.gh_token
+.sessions/
+.render_env
+.render_key
+.railway_env
+.site_session.json
